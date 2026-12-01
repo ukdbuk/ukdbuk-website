@@ -66,7 +66,7 @@ export default function JoinPage() {
       Celebrate Our Roots
     </h3>
     <p className="mt-3 leading-7 text-slate-600">
-      Help celebrate Uttarakhand's culture, traditions and heritage for
+      Help celebrate Uttarakhand&apos;s culture, traditions and heritage for
       current and future generations.
     </p>
   </div>

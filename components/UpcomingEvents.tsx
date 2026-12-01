@@ -8,7 +8,7 @@ import { events } from "@/data/events";
     <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
       <div>
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-orange-600">
-          What's happening
+          What&apos;s happening
         </p>
 
         <h2 className="mt-3 text-4xl font-bold tracking-tight text-[#063f35]">

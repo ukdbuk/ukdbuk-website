@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Header() {
   return (
@@ -29,9 +30,9 @@ export default function Header() {
 
         {/* Navigation */}
         <nav className="hidden items-center gap-7 text-sm font-medium lg:flex">
-          <a href="/" className="text-orange-400">
-            Home
-          </a>
+          <Link href="/" className="text-orange-400">
+  Home
+</Link>
 
           <a
             href="/about"
@@ -47,12 +48,12 @@ export default function Header() {
             Events
           </a>
 
-          <a
-            href="/gallery"
-            className="transition hover:text-orange-400"
-          >
-            Gallery
-          </a>
+         <Link
+  href="/gallery"
+  className="transition hover:text-orange-400"
+>
+  Gallery
+</Link>
 
           <a
             href="/uttarakhand"
