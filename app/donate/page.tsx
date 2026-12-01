@@ -45,7 +45,7 @@ export default function DonatePage() {
         Bhakti Sudha Kendra.
       </p>
       <a
-  href="https://buy.stripe.com/test_aFa7sK7kC1Sm8DC1jd0ZW00"
+  href="https://buy.stripe.com/3cIbJ15FP2DRaVU5x8bQY00"
   target="_blank"
   rel="noopener noreferrer"
   className="mt-8 inline-block rounded-full bg-orange-500 px-7 py-3 font-semibold text-white transition hover:bg-orange-600"

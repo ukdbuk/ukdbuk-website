@@ -1,4 +1,20 @@
-export const galleryAlbums = [{
+export const galleryAlbums = [
+{
+  id: "navratri-satsang-march-2025",
+  title: "Uttarakhandi-navratri-satsang-2025",
+  category: "navratri-special",
+  date: "march 2025",
+  coverImage: "/gallery/navratri-satsang-march-2025/mata-rani.jpeg",
+  images: [
+    "/gallery/navratri-satsang-march-2025/mata-rani.jpeg",
+    "/gallery/navratri-satsang-march-2025/devotion-1.jpeg",
+    "/gallery/navratri-satsang-march-2025/navratri-group-photo-2025.jpeg",
+    "/gallery/navratri-satsang-march-2025/navratri-lax-manoj-narender-sunil.jpeg",
+    "/gallery/navratri-satsang-march-2025/panditg-singing.jpeg",
+    "/gallery/navratri-satsang-march-2025/prasad-vitran.jpeg"
+  ]
+},
+{
   id: "cultural-event-2023",
   title: "Uttarakhandi-cultural-event-2023",
   category: "cultural-event",
@@ -30,21 +46,6 @@ export const galleryAlbums = [{
     "/gallery/summer-picnic-2022/picnic-group-photo-2022.jpeg",
     "/gallery/summer-picnic-2022/uttarakhandi-ladies-having-fun-picnic-2022.jpeg",
     "/gallery/summer-picnic-2022/youngster-distributing-pizza-picnic-2022.jpeg"
-  ]
-},
-{
-  id: "navratri-satsang-march-2025",
-  title: "Uttarakhandi-navratri-satsang-2025",
-  category: "navratri-special",
-  date: "march 2025",
-  coverImage: "/gallery/navratri-satsang-march-2025/mata-rani.jpeg",
-  images: [
-    "/gallery/navratri-satsang-march-2025/mata-rani.jpeg",
-    "/gallery/navratri-satsang-march-2025/devotion-1.jpeg",
-    "/gallery/navratri-satsang-march-2025/navratri-group-photo-2025.jpeg",
-    "/gallery/navratri-satsang-march-2025/navratri-lax-manoj-narender-sunil.jpeg",
-    "/gallery/navratri-satsang-march-2025/panditg-singing.jpeg",
-    "/gallery/navratri-satsang-march-2025/prasad-vitran.jpeg"
   ]
 }
 ]
