@@ -1,17 +1,68 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { parsePhoneNumberFromString } from "libphonenumber-js/max";
+import Link from "next/link";
+import {
+  Turnstile,
+  type TurnstileInstance,
+} from "@marsidev/react-turnstile";
+
+const TURNSTILE_SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
 export default function JoinForm() {
   const [status, setStatus] = useState("");
+  const [statusType, setStatusType] = useState<
+    "idle" | "loading" | "success" | "warning" | "error"
+  >("idle");
+
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [phoneError, setPhoneError] = useState("");
+  const [messageText, setMessageText] = useState("");
+
+  // Turnstile security verification
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileError, setTurnstileError] = useState("");
+  const turnstileRef = useRef<TurnstileInstance>(null);
 
   const labelClass =
     "block text-sm font-semibold text-[#063f35]";
 
   const inputClass =
     "mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-[#063f35] focus:ring-2 focus:ring-emerald-100";
+
+  // Validate optional UK and international phone numbers
+  function validatePhone(value: string): boolean {
+    const phone = value.trim();
+
+    if (!phone) {
+      setPhoneError("");
+      return true;
+    }
+
+    const parsedPhone = parsePhoneNumberFromString(phone, {
+      defaultCountry: "GB",
+      extract: false,
+    });
+
+    if (!parsedPhone || !parsedPhone.isValid()) {
+      setPhoneError(
+        "Please enter a valid phone number, including the country code for international numbers."
+      );
+      return false;
+    }
+
+    setPhoneError("");
+    return true;
+  }
+
+  // Reset security verification for a fresh token
+  function resetTurnstile() {
+    setTurnstileToken("");
+    turnstileRef.current?.reset();
+  }
 
   async function handleSubmit(
     event: React.FormEvent<HTMLFormElement>
@@ -23,7 +74,49 @@ export default function JoinForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
+    // Validate phone number before sending the request
+    const phone = formData.get("phone")?.toString() || "";
+
+    if (!validatePhone(phone)) {
+      setStatusType("idle");
+      setStatus("");
+
+      const phoneInput = form.elements.namedItem("phone");
+
+      if (phoneInput instanceof HTMLInputElement) {
+        phoneInput.focus();
+      }
+
+      return;
+    }
+
+    // Ensure Turnstile is configured
+    if (!TURNSTILE_SITE_KEY) {
+      setStatusType("error");
+      setStatus(
+        "Security verification is temporarily unavailable. Please try again later."
+      );
+      return;
+    }
+
+    // Require a valid security token before submission
+    if (!turnstileToken) {
+      setTurnstileError(
+        "Please complete the security verification before submitting."
+      );
+
+      setStatusType("idle");
+      setStatus("");
+
+      return;
+    }
+
+    // Include the security token in the request
+    formData.set("cf-turnstile-response", turnstileToken);
+
+    setTurnstileError("");
     setIsSubmitting(true);
+    setStatusType("loading");
     setStatus("Sending...");
 
     try {
@@ -32,20 +125,106 @@ export default function JoinForm() {
         body: formData,
       });
 
-      if (response.ok) {
+      const result = await response.json().catch(() => null);
+
+      // Successful registration
+      if (response.ok && result?.success === true) {
         form.reset();
+        setPhoneError("");
+        setMessageText("");
+        setTurnstileError("");
+
+        setStatusType("success");
         setStatus(
           "Thank you! Your request has been sent successfully."
         );
-      } else {
-        setStatus("Something went wrong. Please try again.");
+
+        return;
       }
+
+      // Duplicate registration
+      if (
+        response.status === 409 ||
+        result?.code === "DUPLICATE_EMAIL"
+      ) {
+        setStatusType("warning");
+
+        setStatus(
+          result?.message ||
+            "Unable to complete this registration. Please contact UKDB if you have already applied."
+        );
+
+        return;
+      }
+
+      // Server-side phone validation error
+      if (result?.code === "INVALID_PHONE") {
+        setPhoneError(
+          result?.message ||
+            "Please enter a valid phone number."
+        );
+
+        setStatusType("idle");
+        setStatus("");
+
+        const phoneInput = form.elements.namedItem("phone");
+
+        if (phoneInput instanceof HTMLInputElement) {
+          phoneInput.focus();
+        }
+
+        return;
+      }
+
+      // Turnstile security verification errors
+      if (
+        result?.code === "TURNSTILE_REQUIRED" ||
+        result?.code === "TURNSTILE_FAILED" ||
+        result?.code === "TURNSTILE_UNAVAILABLE"
+      ) {
+        setStatusType("error");
+
+        setStatus(
+          result?.message ||
+            "Security verification failed. Please try again."
+        );
+
+        return;
+      }
+
+      // Other validation or server errors
+      setStatusType("error");
+
+      setStatus(
+        typeof result?.message === "string"
+          ? result.message
+          : "Something went wrong. Please try again."
+      );
     } catch {
-      setStatus("Something went wrong. Please try again.");
+      setStatusType("error");
+
+      setStatus(
+        "Something went wrong. Please check your connection and try again."
+      );
     } finally {
+      // Turnstile tokens are single-use.
+      // Obtain a fresh token after every submission attempt.
+      resetTurnstile();
       setIsSubmitting(false);
     }
   }
+
+  const statusClass = {
+    idle: "",
+    loading:
+      "border-slate-200 bg-slate-50 text-slate-600",
+    success:
+      "border-emerald-200 bg-emerald-50 text-emerald-800",
+    warning:
+      "border-amber-200 bg-amber-50 text-amber-800",
+    error:
+      "border-red-200 bg-red-50 text-red-800",
+  }[statusType];
 
   return (
     <section className="bg-[#f7faf6]">
@@ -67,8 +246,25 @@ export default function JoinForm() {
 
         <form
           onSubmit={handleSubmit}
+          aria-busy={isSubmitting}
           className="mt-10 max-w-3xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm"
         >
+         {/* Membership privacy notice */}
+<div className="mb-6 rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-sm leading-6 text-slate-600">
+  We use your personal information to process your
+  membership request and contact you about your membership.
+  Please read our{" "}
+  <Link
+    href="/privacy"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="font-semibold text-[#063f35] underline underline-offset-4"
+  >
+    Privacy Policy
+  </Link>
+  {" "}to learn how we handle and protect your information.
+</div>
+
           {/* Full name */}
           <div>
             <label htmlFor="fullName" className={labelClass}>
@@ -80,6 +276,7 @@ export default function JoinForm() {
               id="fullName"
               name="fullName"
               required
+              maxLength={100}
               placeholder="Your full name"
               className={inputClass}
             />
@@ -96,6 +293,7 @@ export default function JoinForm() {
               id="email"
               name="email"
               required
+              maxLength={254}
               placeholder="you@example.com"
               className={inputClass}
             />
@@ -112,6 +310,7 @@ export default function JoinForm() {
               id="location"
               name="location"
               required
+              maxLength={100}
               placeholder="e.g. Reading, London, Manchester"
               className={inputClass}
             />
@@ -130,9 +329,47 @@ export default function JoinForm() {
               type="tel"
               id="phone"
               name="phone"
+              autoComplete="tel"
+              maxLength={40}
               placeholder="e.g. 07123 456789"
-              className={inputClass}
+              onBlur={(event) =>
+                validatePhone(event.currentTarget.value)
+              }
+              onChange={(event) => {
+                if (phoneError) {
+                  validatePhone(event.currentTarget.value);
+                }
+              }}
+              aria-invalid={Boolean(phoneError)}
+              aria-describedby={
+                phoneError
+                  ? "phone-help phone-error"
+                  : "phone-help"
+              }
+              className={
+                phoneError
+                  ? "mt-2 w-full rounded-xl border border-red-500 bg-red-50 px-4 py-3 text-slate-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                  : inputClass
+              }
             />
+
+            <p
+              id="phone-help"
+              className="mt-2 text-sm text-slate-500"
+            >
+              UK numbers can be entered normally. For international
+              numbers, include the country code, e.g. +91.
+            </p>
+
+            {phoneError && (
+              <p
+                id="phone-error"
+                role="alert"
+                className="mt-2 text-sm font-medium text-red-600"
+              >
+                {phoneError}
+              </p>
+            )}
           </div>
 
           {/* Occupation */}
@@ -148,6 +385,7 @@ export default function JoinForm() {
               type="text"
               id="occupation"
               name="occupation"
+              maxLength={100}
               placeholder="e.g. Teacher, Engineer, Student, Retired"
               className={inputClass}
             />
@@ -169,6 +407,7 @@ export default function JoinForm() {
               type="text"
               id="uttarakhandOrigin"
               name="uttarakhandOrigin"
+              maxLength={150}
               placeholder="e.g. Almora, Pithoragarh, Dehradun"
               className={inputClass}
             />
@@ -194,18 +433,23 @@ export default function JoinForm() {
               <option value="" disabled>
                 Please select an option
               </option>
+
               <option value="community">
                 Join the community
               </option>
+
               <option value="events">
                 Attend events
               </option>
+
               <option value="volunteer">
                 Volunteer with UKDBUK
               </option>
+
               <option value="culture">
                 Support cultural activities
               </option>
+
               <option value="other">Other</option>
             </select>
           </div>
@@ -223,16 +467,129 @@ export default function JoinForm() {
               id="message"
               name="message"
               rows={4}
+              maxLength={2000}
+              value={messageText}
+              onChange={(event) =>
+                setMessageText(event.currentTarget.value)
+              }
+              aria-describedby="message-help message-counter"
               placeholder="Tell us a little about yourself or how you would like to get involved..."
               className={`${inputClass} resize-none`}
             />
+
+            {/* Live message character counter */}
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <p
+                id="message-help"
+                className="text-sm text-slate-500"
+              >
+                Maximum 2,000 characters
+              </p>
+
+              <p
+                id="message-counter"
+                className={`text-sm font-medium ${
+                  messageText.length >= 1800
+                    ? "text-amber-600"
+                    : "text-slate-500"
+                }`}
+              >
+                {messageText.length.toLocaleString("en-GB")} / 2,000
+              </p>
+            </div>
+          </div>
+
+          {/* Cloudflare Turnstile security verification */}
+          <div className="mt-8 border-t border-slate-200 pt-6">
+            <p className={labelClass}>
+              Security verification
+            </p>
+
+            <p className="mt-2 text-sm leading-6 text-slate-500">
+              This security check helps protect our community
+              from spam and automated registrations.
+            </p>
+
+            {TURNSTILE_SITE_KEY ? (
+              <div className="mt-4 w-full">
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={TURNSTILE_SITE_KEY}
+                  options={{
+  action: "membership_join",
+  theme: "light",
+  size: "flexible",
+  appearance: "always",
+  retry: "auto",
+  refreshExpired: "auto",
+  refreshTimeout: "auto",
+  responseField: false,
+}}
+                  onSuccess={(token) => {
+                    setTurnstileToken(token);
+                    setTurnstileError("");
+                  }}
+                  onExpire={() => {
+                    setTurnstileToken("");
+                    setTurnstileError(
+                      "Security verification has expired. Please complete it again."
+                    );
+                  }}
+                  onError={() => {
+                    setTurnstileToken("");
+                    setTurnstileError(
+                      "Security verification could not be completed. Please try again."
+                    );
+                  }}
+                  onTimeout={() => {
+                    setTurnstileToken("");
+                    setTurnstileError(
+                      "Security verification timed out. Please try again."
+                    );
+                  }}
+                />
+              </div>
+            ) : (
+              <p
+                role="alert"
+                className="mt-4 text-sm font-medium text-red-600"
+              >
+                Security verification is temporarily unavailable.
+                Please try again later.
+              </p>
+            )}
+
+            {turnstileError && (
+              <div className="mt-3">
+                <p
+                  role="alert"
+                  className="text-sm font-medium text-red-600"
+                >
+                  {turnstileError}
+                </p>
+
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => {
+                    setTurnstileError("");
+                    resetTurnstile();
+                  }}
+                  className="mt-2 text-sm font-semibold text-[#063f35] underline underline-offset-4 disabled:opacity-60"
+                >
+                  Retry security verification
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Submit button */}
           <div className="mt-8">
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={
+                isSubmitting || !TURNSTILE_SITE_KEY
+              }
               className="rounded-xl bg-[#063f35] px-6 py-3 font-semibold text-white transition hover:bg-[#0a5547] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "Sending..." : "Join UKDBUK →"}
@@ -241,12 +598,17 @@ export default function JoinForm() {
 
           {/* Submission status */}
           {status && (
-            <p
-              role="status"
-              className="mt-4 font-medium text-[#063f35]"
+            <div
+              role={
+                statusType === "error" ||
+                statusType === "warning"
+                  ? "alert"
+                  : "status"
+              }
+              className={`mt-4 rounded-xl border px-4 py-3 text-sm font-medium leading-6 ${statusClass}`}
             >
               {status}
-            </p>
+            </div>
           )}
         </form>
       </div>
