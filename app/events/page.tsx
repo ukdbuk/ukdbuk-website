@@ -17,8 +17,8 @@ export default function EventsPage() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-lg leading-8 text-emerald-50">
-            Discover upcoming UKDBUK cultural, social and family events
-            across the United Kingdom.
+           Explore proposed UKDBUK cultural, social and family events.
+           Dates and venues will be announced once confirmed.
           </p>
         </div>
       </section>

@@ -4,7 +4,7 @@ export const events = [
     category: "Community Event",
     title: "UKDBUK Community Gathering",
     date: "Date to be announced",
-    location: "United Kingdom",
+    location: "Venue to be announced",
     description:
       "Meet fellow Uttarakhandis and celebrate our culture, friendships and community.",
     colour: "green",
@@ -13,7 +13,7 @@ export const events = [
     id: 2,
     category: "Culture",
     title: "Uttarakhand Cultural Evening",
-    date: "Coming soon",
+    date: "Date to be announced",
     location: "Venue to be announced",
     description:
       "An evening celebrating Uttarakhandi music, dance, food and traditions.",
@@ -23,7 +23,7 @@ export const events = [
     id: 3,
     category: "Family & Community",
     title: "Summer Family Day",
-    date: "Coming soon",
+    date: "Date to be announced",
     location: "Venue to be announced",
     description:
       "A relaxed family day bringing generations of our community together.",

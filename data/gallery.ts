@@ -1,9 +1,9 @@
 export const galleryAlbums = [
 {
   id: "navratri-satsang-march-2025",
-  title: "Uttarakhandi-navratri-satsang-2025",
-  category: "navratri-special",
-  date: "march 2025",
+  title: "Uttarakhandi Navratri Satsang 2025",
+  category: "Spiritual & Cultural Celebration",
+  date: "March 2025",
   coverImage: "/gallery/navratri-satsang-march-2025/mata-rani.jpeg",
   images: [
     "/gallery/navratri-satsang-march-2025/mata-rani.jpeg",
@@ -16,8 +16,8 @@ export const galleryAlbums = [
 },
 {
   id: "cultural-event-2023",
-  title: "Uttarakhandi-cultural-event-2023",
-  category: "cultural-event",
+  title: "Uttarakhandi Cultural Event 2023",
+  category: "Cultural Celebration",
   date: "June 2023",
   coverImage: "/gallery/cultural-event-2023/event-10.jpeg",
   images: [
@@ -35,8 +35,8 @@ export const galleryAlbums = [
 },
 {
   id: "summer-picnic-2022",
-  title: "Uttarakhandi-summer-event-2022",
-  category: "picnic-event",
+  title: "Uttarakhandi Summer Picnic 2022",
+  category: "Family & Community",
   date: "June 2022",
   coverImage: "/gallery/summer-picnic-2022/picnic-group-photo-2022.jpeg",
   images: [

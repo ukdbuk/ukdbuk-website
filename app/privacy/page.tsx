@@ -85,17 +85,56 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="mb-2 text-xl font-semibold">
-            How long we keep your information
-          </h2>
-          <p>
-            Our proposed approach is to retain personal
-            information only for as long as necessary for
-            membership administration and applicable legal
-            obligations. Retention and deletion arrangements
-            are subject to committee approval.
-          </p>
-        </section>
+  <h2 className="mb-2 text-xl font-semibold">
+    How long we keep your information
+  </h2>
+
+  <p>
+    We aim to retain personal information only for as
+    long as necessary for membership administration
+    and applicable legal obligations.
+  </p>
+
+  <ul className="mt-3 list-disc space-y-2 pl-6">
+    <li>
+      <strong>Active members:</strong> for the duration
+      of their membership.
+    </li>
+
+    <li>
+      <strong>Former members:</strong> for up to
+      12 months after their membership ends.
+    </li>
+
+    <li>
+      <strong>Unsuccessful or withdrawn applications:</strong>
+      {" "}for up to 6 months after the application
+      is closed.
+    </li>
+
+    <li>
+      <strong>Development and test records:</strong>
+      {" "}deleted when testing is completed.
+    </li>
+  </ul>
+
+  <p className="mt-3">
+    We propose to review our membership register annually
+    and review records due for deletion every three months.
+  </p>
+
+  <p className="mt-2">
+    Personal information will be securely deleted or
+    anonymised when it is no longer required, unless
+    there is a justified legal or administrative reason
+    to retain it for longer.
+  </p>
+
+  <p className="mt-2">
+    These retention arrangements are subject to
+    committee approval before launch.
+  </p>
+</section>
 
         <section>
           <h2 className="mb-2 text-xl font-semibold">

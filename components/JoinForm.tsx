@@ -391,13 +391,13 @@ export default function JoinForm() {
             />
           </div>
 
-          {/* Uttarakhand origin */}
+                    {/* Connection to Uttarakhand */}
           <div className="mt-6">
             <label
               htmlFor="uttarakhandOrigin"
               className={labelClass}
             >
-              Where in Uttarakhand are you from?{" "}
+              Your connection to Uttarakhand{" "}
               <span className="font-normal text-slate-500">
                 (optional)
               </span>
@@ -408,12 +408,14 @@ export default function JoinForm() {
               id="uttarakhandOrigin"
               name="uttarakhandOrigin"
               maxLength={150}
-              placeholder="e.g. Almora, Pithoragarh, Dehradun"
+              placeholder="e.g. Almora, Dehradun, cultural interest"
               className={inputClass}
             />
 
             <p className="mt-2 text-sm text-slate-500">
-              You can enter your village, town or district of origin.
+              You can enter your hometown, district, family
+              connection or cultural interest. Please avoid
+              sharing sensitive personal information.
             </p>
           </div>
 

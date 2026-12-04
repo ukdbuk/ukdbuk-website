@@ -1,5 +1,5 @@
 import { events } from "@/data/events"; 
- {/* UPCOMING EVENTS */}
+ {/* Planned Community Events */}
  export default function UpcomingEvents() {
   return (
 <section id="events" className="bg-white">
@@ -12,7 +12,7 @@ import { events } from "@/data/events";
         </p>
 
         <h2 className="mt-3 text-4xl font-bold tracking-tight text-[#063f35]">
-          Upcoming Events
+          Planned Community Events
         </h2>
 
         <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
@@ -67,12 +67,6 @@ import { events } from "@/data/events";
         {event.description}
       </p>
 
-      <a
-        href="#"
-        className="mt-7 inline-block font-bold text-orange-600"
-      >
-        Event details →
-      </a>
     </div>
   </article>
 ))}
