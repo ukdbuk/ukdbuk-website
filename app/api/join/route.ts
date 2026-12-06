@@ -231,6 +231,23 @@ export async function POST(request: Request) {
       }
     }
 
+        // Confirm adult membership eligibility
+    const ageConfirmations = formData.getAll("ageConfirmed");
+
+    if (
+      ageConfirmations.length !== 1 ||
+      ageConfirmations[0] !== "yes"
+    ) {
+      return Response.json(
+        {
+          success: false,
+          code: "AGE_CONFIRMATION_REQUIRED",
+          message:
+            "You must confirm that you are aged 18 or over to register.",
+        },
+        { status: 400 }
+      );
+    }
 
     // 1. Read membership form details
     const fullName = formData.get("fullName")?.toString().trim() || "";
@@ -265,7 +282,7 @@ export async function POST(request: Request) {
       { label: "Phone number", value: phone, max: 40 },
       { label: "Occupation", value: occupation, max: 100 },
       {
-        label: "Uttarakhand origin",
+        label: "Connection to Uttarakhand",
         value: uttarakhandOrigin,
         max: 150,
       },

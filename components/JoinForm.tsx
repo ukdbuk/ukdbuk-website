@@ -74,6 +74,22 @@ export default function JoinForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
+        // Confirm adult membership eligibility
+    if (formData.get("ageConfirmed") !== "yes") {
+      setStatusType("error");
+      setStatus(
+        "Please confirm that you are aged 18 or over."
+      );
+
+      const ageInput = form.elements.namedItem("ageConfirmed");
+
+      if (ageInput instanceof HTMLInputElement) {
+        ageInput.focus();
+      }
+
+      return;
+    }
+
     // Validate phone number before sending the request
     const phone = formData.get("phone")?.toString() || "";
 
@@ -583,6 +599,36 @@ export default function JoinForm() {
                 </button>
               </div>
             )}
+          </div>
+
+                    {/* Adult membership eligibility */}
+          <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <label
+              htmlFor="ageConfirmed"
+              className="flex cursor-pointer items-start gap-3"
+            >
+              <input
+                type="checkbox"
+                id="ageConfirmed"
+                name="ageConfirmed"
+                value="yes"
+                required
+                aria-describedby="age-confirmation-help"
+                className="mt-1 h-5 w-5 shrink-0 accent-[#063f35]"
+              />
+
+              <span className="text-sm font-semibold text-[#063f35]">
+                I confirm that I am aged 18 or over.
+              </span>
+            </label>
+
+            <p
+              id="age-confirmation-help"
+              className="mt-2 pl-8 text-sm text-slate-500"
+            >
+              You must be aged 18 or over to register
+              for UKDBUK membership.
+            </p>
           </div>
 
           {/* Submit button */}

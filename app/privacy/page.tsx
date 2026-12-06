@@ -20,9 +20,9 @@ export default function PrivacyPage() {
 
       <div className="space-y-6 leading-relaxed">
 
-        <p className="rounded-lg bg-amber-50 p-4 text-amber-900">
-          Draft — pending committee approval before launch.
-        </p>
+       <p className="mb-6 text-sm text-gray-500">
+  Effective from 1 January 2027
+</p>
 
         <p>
           UKDBUK is a voluntary community organisation.
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <p>
             We collect your name, email address, town or city
             and community interests when you register.
-            Telephone number, occupation, Uttarakhand origin
+            Telephone number, occupation, connection to Uttarakhand
             and additional messages are optional.
             Technical information, including IP addresses,
             may be processed for website security.
@@ -48,16 +48,33 @@ export default function PrivacyPage() {
           </p>
         </section>
 
+                <section>
+          <h2 className="mb-2 text-xl font-semibold">
+            Membership eligibility
+          </h2>
+          <p>
+            Membership registration is restricted to
+            individuals aged 18 or over. Applicants must
+            confirm their eligibility when registering.
+            We do not request dates of birth or identity
+            documents as part of membership registration.
+          </p>
+        </section>
+
         <section>
           <h2 className="mb-2 text-xl font-semibold">
             How we use your information
           </h2>
-          <p>
-            We use your information to process membership
-            requests, maintain membership records, communicate
-            about your membership and prevent website abuse.
-            We do not send marketing or promotional emails.
-          </p>
+
+         <p>
+  We use your information to process membership
+  requests, maintain membership records, communicate
+  about your membership, plan community activities,
+  identify volunteering opportunities and prevent
+  website abuse.
+  We do not send marketing or promotional emails.
+</p>
+
           <p className="mt-2">
             Our proposed lawful basis is legitimate interests
             in administering our community organisation
@@ -118,10 +135,7 @@ export default function PrivacyPage() {
     </li>
   </ul>
 
-  <p className="mt-3">
-    We propose to review our membership register annually
-    and review records due for deletion every three months.
-  </p>
+
 
   <p className="mt-2">
     Personal information will be securely deleted or
