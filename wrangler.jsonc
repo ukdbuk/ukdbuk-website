@@ -13,6 +13,12 @@
   },
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [
+  {
+    "pattern": "preview.ukdbuk.com/*",
+    "zone_name": "ukdbuk.com"
+  }
+],
   "ratelimits": [
     {
       "name": "MEMBERSHIP_RATE_LIMITER",
@@ -25,6 +31,6 @@
   ],
   "vars": {
     "TURNSTILE_TEST_MODE": "false",
-    "TURNSTILE_ALLOWED_HOSTNAMES": "ukdbuk.com,uttarakhandididibhulainuk.com"
+    "TURNSTILE_ALLOWED_HOSTNAMES": "ukdbuk.com,uttarakhandididibhulainuk.com,preview.ukdbuk.com"
   }
 }
