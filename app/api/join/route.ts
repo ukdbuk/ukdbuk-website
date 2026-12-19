@@ -1,4 +1,3 @@
-
 import { parsePhoneNumberFromString } from "libphonenumber-js/max";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
@@ -21,7 +20,6 @@ type SheetsResult = {
   notificationSent?: boolean;
   notificationStatus?: string;
 };
-
 
 export async function POST(request: Request) {
   try {
@@ -102,7 +100,6 @@ export async function POST(request: Request) {
         { status: 503 }
       );
     }
-
 
     // Enforce a maximum request body size before parsing
     const MAX_REQUEST_BYTES = 32 * 1024;
@@ -231,7 +228,7 @@ export async function POST(request: Request) {
       }
     }
 
-        // Confirm adult membership eligibility
+    // Confirm adult membership eligibility
     const ageConfirmations = formData.getAll("ageConfirmed");
 
     if (
@@ -250,25 +247,74 @@ export async function POST(request: Request) {
     }
 
     // 1. Read membership form details
-    const fullName = formData.get("fullName")?.toString().trim() || "";
-    const email = formData.get("email")?.toString().trim().toLowerCase() || "";
-    const location = formData.get("location")?.toString().trim() || "";
-    const phone = formData.get("phone")?.toString().trim() || "";
-    const interest = formData.get("interest")?.toString().trim() || "";
-    const occupation = formData.get("occupation")?.toString().trim() || "";
+    const fullName =
+      formData.get("fullName")?.toString().trim() || "";
+
+    const gender =
+      formData.get("gender")?.toString().trim() || "";
+
+    const email =
+      formData.get("email")?.toString().trim().toLowerCase() || "";
+
+    const location =
+      formData.get("location")?.toString().trim() || "";
+
+    const phone =
+      formData.get("phone")?.toString().trim() || "";
+
+    const interest =
+      formData.get("interest")?.toString().trim() || "";
+
+    const occupation =
+      formData.get("occupation")?.toString().trim() || "";
+
     const uttarakhandOrigin =
       formData.get("uttarakhandOrigin")?.toString().trim() || "";
-    const message = formData.get("message")?.toString().trim() || "";
+
+    const message =
+      formData.get("message")?.toString().trim() || "";
 
     const turnstileToken =
       formData.get("cf-turnstile-response")?.toString().trim() || "";
 
     // 2. Validate required fields
-    if (!fullName || !email || !location || !interest) {
+    // Message is the only optional membership field.
+    if (
+      !fullName ||
+      !gender ||
+      !email ||
+      !location ||
+      !phone ||
+      !interest ||
+      !occupation ||
+      !uttarakhandOrigin
+    ) {
       return Response.json(
         {
           success: false,
+          code: "REQUIRED_FIELDS_MISSING",
           message: "Please complete all required fields.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Validate permitted gender options
+    const allowedGenders = [
+      "Male",
+      "Female",
+      "Prefer not to say",
+    ];
+
+    if (
+      formData.getAll("gender").length !== 1 ||
+      !allowedGenders.includes(gender)
+    ) {
+      return Response.json(
+        {
+          success: false,
+          code: "INVALID_GENDER",
+          message: "Please select a valid gender option.",
         },
         { status: 400 }
       );
@@ -277,6 +323,7 @@ export async function POST(request: Request) {
     // Validate maximum field lengths
     const fieldLimits = [
       { label: "Full name", value: fullName, max: 100 },
+      { label: "Gender", value: gender, max: 20 },
       { label: "Email address", value: email, max: 254 },
       { label: "Town or city", value: location, max: 100 },
       { label: "Phone number", value: phone, max: 40 },
@@ -333,24 +380,22 @@ export async function POST(request: Request) {
       );
     }
 
-    // Validate optional phone number
-    if (phone) {
-      const parsedPhone = parsePhoneNumberFromString(phone, {
-        defaultCountry: "GB",
-        extract: false,
-      });
+    // Validate mandatory UK and international phone number
+    const parsedPhone = parsePhoneNumberFromString(phone, {
+      defaultCountry: "GB",
+      extract: false,
+    });
 
-      if (!parsedPhone || !parsedPhone.isValid()) {
-        return Response.json(
-          {
-            success: false,
-            code: "INVALID_PHONE",
-            message:
-              "Please enter a valid phone number, including the country code for international numbers.",
-          },
-          { status: 400 }
-        );
-      }
+    if (!parsedPhone || !parsedPhone.isValid()) {
+      return Response.json(
+        {
+          success: false,
+          code: "INVALID_PHONE",
+          message:
+            "Please enter a valid phone number, including the country code for international numbers.",
+        },
+        { status: 400 }
+      );
     }
 
     // 3. Validate Turnstile security token
@@ -572,9 +617,10 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         fullName: safeCell(fullName),
+        gender: safeCell(gender),
         email: email,
+        phone: "'" + phone,
         location: safeCell(location),
-        phone: phone ? "'" + phone : "",
         interest: safeCell(interest),
         occupation: safeCell(occupation),
         uttarakhandOrigin: safeCell(uttarakhandOrigin),

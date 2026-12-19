@@ -1,17 +1,98 @@
 export const galleryAlbums = [
-{
-  id: "navratri-satsang-march-2025",
-  title: "Uttarakhandi Navratri Satsang 2025",
-  category: "Spiritual & Cultural Celebration",
-  date: "March 2025",
-  coverImage: "/gallery/navratri-satsang-march-2025/mata-rani.jpeg",
+  {
+  id: "uttarakhandi-kautik-2026",
+  title: "Uttarakhandi Kautik 2026",
+  category: "Kautik 2026",
+  date: "October 2026",
+  coverImage:"gallery/Uttarakhandi Kautik 2026/DSC_2659.jpg",
   images: [
-    "/gallery/navratri-satsang-march-2025/mata-rani.jpeg",
-    "/gallery/navratri-satsang-march-2025/devotion-1.jpeg",
-    "/gallery/navratri-satsang-march-2025/navratri-group-photo-2025.jpeg",
-    "/gallery/navratri-satsang-march-2025/navratri-lax-manoj-narender-sunil.jpeg",
-    "/gallery/navratri-satsang-march-2025/panditg-singing.jpeg",
-    "/gallery/navratri-satsang-march-2025/prasad-vitran.jpeg"
+    "/gallery/Uttarakhandi Kautik 2026/event-11.jpeg",
+    "/gallery/Uttarakhandi Kautik 2026/DSC_2588.jpg",
+    "/gallery/Uttarakhandi Kautik 2026/DSC_2659.jpg",
+     "/gallery/Uttarakhandi Kautik 2026/DSC_2666.jpg",
+     "/gallery/Uttarakhandi Kautik 2026/DSC_2686.jpg",
+      "/gallery/Uttarakhandi Kautik 2026/DSC_2689.jpg",
+       "/gallery/Uttarakhandi Kautik 2026/DSC_2692.jpg",
+       "/gallery/Uttarakhandi Kautik 2026/DSC_3007.jpg",
+  ]
+},
+  {
+  id: "independence-day-2026",
+  title: "India's Independence Day Celebration 2026",
+  category: "Independence Day Celebration in London",
+  date: "August 2026",
+  coverImage: "/gallery/Independence Day Celebration 2026/UandL.jpeg",
+  images: [
+    "/gallery/Independence Day Celebration 2026/IndependenceDay-7.jpeg",
+    "/gallery/Independence Day Celebration 2026/UandL.jpeg",
+    "/gallery/Independence Day Celebration 2026/HCI-1.jpeg",
+    "/gallery/Independence Day Celebration 2026/HCI-2.jpeg",
+    "/gallery/Independence Day Celebration 2026/HCI-3.jpeg",
+    "/gallery/Independence Day Celebration 2026/Independence-2.jpeg",
+    "/gallery/Independence Day Celebration 2026/Independence-1.jpeg",
+    "/gallery/Independence Day Celebration 2026/IndependenceDay-3.jpeg",
+    "/gallery/Independence Day Celebration 2026/IndependenceDay-4.jpeg",
+    "/gallery/Independence Day Celebration 2026/IndependenceDay-5.jpeg",
+    "/gallery/Independence Day Celebration 2026/IndependenceDay-6.jpeg",
+    "/gallery/Independence Day Celebration 2026/IndependenceDay-7.jpeg"
+  ]
+},
+{
+  id: "ukdb-summer-cricket-2026",
+  title: "UKDB Cricket Team",
+  category: "Summer Cricket 2026",
+  date: "Summer 2026",
+  coverImage: "/gallery/UKDB Summer Cricket 2026/TeamUKDB-8.jpeg",
+  images: [
+    "/gallery/UKDB Summer Cricket 2026/TeamUKDB-1.jpeg",
+    "/gallery/UKDB Summer Cricket 2026/TeamUKDB-2.jpeg",
+    "/gallery/UKDB Summer Cricket 2026/TeamUKDB-3.jpeg",
+    "/gallery/UKDB Summer Cricket 2026/TeamUKDB-4.jpeg",
+    "/gallery/UKDB Summer Cricket 2026/TeamUKDB-5.jpeg",
+    "/gallery/UKDB Summer Cricket 2026/TeamUKDB-6.jpeg",
+    "/gallery/UKDB Summer Cricket 2026/TeamUKDB-7.jpeg",
+    "/gallery/UKDB Summer Cricket 2026/TeamUKDB-8.jpeg"
+  ]
+},
+{
+  id: "independence-day-2025",
+  title: "India's Independence Day Celebration 2025",
+  category: "Independence Day Celebration in London",
+  date: "August 2025",
+  coverImage: "/gallery/Independence  Day 2025/IndependenceDay-2.jpeg",
+  images: [
+    "/gallery/Independence  Day 2025/HighCommissionOfIndia-1.jpeg",
+    "/gallery/Independence  Day 2025/HighCommissionOfIndia-2.jpeg",
+    "/gallery/Independence  Day 2025/HighCommissionOfIndia-3.jpeg",
+    "/gallery/Independence  Day 2025/HighCommissionOfIndia-5.jpeg",
+    "/gallery/Independence  Day 2025/IndependenceDay-1.jpeg",
+    "/gallery/Independence  Day 2025/IndependenceDay-2.jpeg",
+    "/gallery/Independence  Day 2025/IndependenceDay-3.jpeg",
+    "/gallery/Independence  Day 2025/IndependenceDay-4.jpeg",
+    "/gallery/Independence  Day 2025/IndependenceDay-5.jpeg"
+  ]
+},
+{
+  id  : "cm-pushkar-dhami-uk",
+  title: "Hon. Chief Minister Shri Pushkar Dhami Ji visit in UK",
+  category: "CM Dhami",
+  date: "September 2023",
+  coverImage: "/gallery/CM-Pushkar Dhami/D78A1200-880E-470E-B653-C5E302362463_1_201_a.jpeg",
+  images: [
+    "/gallery/CM-Pushkar Dhami/BE7DC130-2D9E-43F2-AFB2-E5D0EA53286E_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/753034A2-AF0B-4562-9E69-14C39C2095ED_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/3AC1F546-ECD4-4DB2-ABAD-3C97B25C3EA6_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/4E31258A-E639-45E9-9342-2A02A63EBC62_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/5BFC02CF-A813-49CF-8B3C-B759D0823DDA_1_201_a.jpeg",
+    "/gallery/CM-Pushkar Dhami/068E40F2-6E36-4A6D-87E9-E00693DADFE4_1_201_a.jpeg",
+    "/gallery/CM-Pushkar Dhami/4564E0DA-6A26-4C76-A8AA-539996E0E95C_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/C8C2B3DC-746C-4F54-8421-959A2A30B081_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/C8C2B3DC-746C-4F54-8421-959A2A30B081_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/D78A1200-880E-470E-B653-C5E302362463_1_201_a.jpeg",
+    "/gallery/CM-Pushkar Dhami/E812831C-B07D-4371-9FD5-76AFC090CCCD_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/EAC237F5-2F34-42C1-B21E-09AB5BDFA6A6_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/EAC237F5-2F34-42C1-B21E-09AB5BDFA6A6_1_105_c.jpeg",
+    "/gallery/CM-Pushkar Dhami/F57E4806-437B-4D0C-BF1C-E06D2B19CCDF_1_105_c.jpeg"
   ]
 },
 {
@@ -31,6 +112,36 @@ export const galleryAlbums = [
     "/gallery/cultural-event-2023/event-8.jpeg",
     "/gallery/cultural-event-2023/event-9.jpeg",
     "/gallery/cultural-event-2023/event-10.jpeg",
+    "/gallery/cultural-event-2023/event-11.jpeg",
+    "/gallery/cultural-event-2023/event-12.jpeg",
+    "/gallery/cultural-event-2023/event-13.jpeg",
+    "/gallery/cultural-event-2023/event-14.jpeg",
+    "/gallery/cultural-event-2023/event-15.jpeg",
+    "/gallery/cultural-event-2023/event-16.jpeg",
+    "/gallery/cultural-event-2023/event-17.jpeg",
+    "/gallery/cultural-event-2023/event-18.jpeg",
+    "/gallery/cultural-event-2023/event-19.jpeg",
+    "/gallery/cultural-event-2023/event-20.jpeg",
+    "/gallery/cultural-event-2023/event-21.jpeg",
+    "/gallery/cultural-event-2023/event-22.jpeg",
+    "/gallery/cultural-event-2023/event-23.jpeg",
+    "/gallery/cultural-event-2023/event-24.jpeg",
+    "/gallery/cultural-event-2023/event-25.jpeg",
+    "/gallery/cultural-event-2023/event-26.jpeg",
+    "/gallery/cultural-event-2023/event-27.jpeg",
+    "/gallery/cultural-event-2023/event-28.jpeg",
+    "/gallery/cultural-event-2023/event-29.jpeg",
+    "/gallery/cultural-event-2023/event-30.jpeg",
+    "/gallery/cultural-event-2023/event-31.jpeg",
+    "/gallery/cultural-event-2023/event-32.jpeg",
+    "/gallery/cultural-event-2023/event-33.jpeg",
+    "/gallery/cultural-event-2023/event-34.jpeg",
+    "/gallery/cultural-event-2023/event-35.jpeg",
+    "/gallery/cultural-event-2023/event-36.jpeg",
+    "/gallery/cultural-event-2023/event-38.jpeg",
+    "/gallery/cultural-event-2023/event-39.jpeg",
+    "/gallery/cultural-event-2023/event-40.jpeg",
+
   ]
 },
 {
@@ -45,7 +156,8 @@ export const galleryAlbums = [
     "/gallery/summer-picnic-2022/picnic-2022-1.jpeg",
     "/gallery/summer-picnic-2022/picnic-group-photo-2022.jpeg",
     "/gallery/summer-picnic-2022/uttarakhandi-ladies-having-fun-picnic-2022.jpeg",
-    "/gallery/summer-picnic-2022/youngster-distributing-pizza-picnic-2022.jpeg"
+    "/gallery/summer-picnic-2022/youngster-distributing-pizza-picnic-2022.jpeg",
+    "/gallery/summer-picnic-2022/Beena-Asha.jpeg"
   ]
 }
 ]

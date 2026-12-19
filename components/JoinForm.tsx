@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -33,13 +32,13 @@ export default function JoinForm() {
   const inputClass =
     "mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-[#063f35] focus:ring-2 focus:ring-emerald-100";
 
-  // Validate optional UK and international phone numbers
+  // Validate required UK and international phone numbers
   function validatePhone(value: string): boolean {
     const phone = value.trim();
 
     if (!phone) {
-      setPhoneError("");
-      return true;
+      setPhoneError("Please enter your phone number.");
+      return false;
     }
 
     const parsedPhone = parsePhoneNumberFromString(phone, {
@@ -281,10 +280,14 @@ export default function JoinForm() {
   {" "}to learn how we handle and protect your information.
 </div>
 
+          <p className="mb-6 text-sm text-slate-600">
+            Fields marked * are required.
+          </p>
+
           {/* Full name */}
           <div>
             <label htmlFor="fullName" className={labelClass}>
-              Full name
+              Full name *
             </label>
 
             <input
@@ -298,10 +301,29 @@ export default function JoinForm() {
             />
           </div>
 
+          {/* Gender */}
+          <div className="mt-6">
+            <label htmlFor="gender" className={labelClass}>
+              Gender *
+            </label>
+            <select
+              id="gender"
+              name="gender"
+              defaultValue=""
+              required
+              className={`${inputClass} bg-white`}
+            >
+              <option value="" disabled>Please select an option</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+
           {/* Email address */}
           <div className="mt-6">
             <label htmlFor="email" className={labelClass}>
-              Email address
+              Email address *
             </label>
 
             <input
@@ -318,7 +340,7 @@ export default function JoinForm() {
           {/* UK town or city */}
           <div className="mt-6">
             <label htmlFor="location" className={labelClass}>
-              Town or city
+              Town or city *
             </label>
 
             <input
@@ -335,16 +357,14 @@ export default function JoinForm() {
           {/* Phone number */}
           <div className="mt-6">
             <label htmlFor="phone" className={labelClass}>
-              Phone number{" "}
-              <span className="font-normal text-slate-500">
-                (optional)
-              </span>
+              Phone number *
             </label>
 
             <input
               type="tel"
               id="phone"
               name="phone"
+              required
               autoComplete="tel"
               maxLength={40}
               placeholder="e.g. 07123 456789"
@@ -391,20 +411,21 @@ export default function JoinForm() {
           {/* Occupation */}
           <div className="mt-6">
             <label htmlFor="occupation" className={labelClass}>
-              Occupation{" "}
-              <span className="font-normal text-slate-500">
-                (optional)
-              </span>
+              Occupation *
             </label>
 
             <input
               type="text"
               id="occupation"
               name="occupation"
+              required
               maxLength={100}
               placeholder="e.g. Teacher, Engineer, Student, Retired"
               className={inputClass}
             />
+            <p className="mt-2 text-sm text-slate-500">
+              You may enter “Prefer not to say”.
+            </p>
           </div>
 
                     {/* Connection to Uttarakhand */}
@@ -413,16 +434,14 @@ export default function JoinForm() {
               htmlFor="uttarakhandOrigin"
               className={labelClass}
             >
-              Your connection to Uttarakhand{" "}
-              <span className="font-normal text-slate-500">
-                (optional)
-              </span>
+              Your connection to Uttarakhand *
             </label>
 
             <input
               type="text"
               id="uttarakhandOrigin"
               name="uttarakhandOrigin"
+              required
               maxLength={150}
               placeholder="e.g. Almora, Dehradun, cultural interest"
               className={inputClass}
@@ -431,14 +450,15 @@ export default function JoinForm() {
             <p className="mt-2 text-sm text-slate-500">
               You can enter your hometown, district, family
               connection or cultural interest. Please avoid
-              sharing sensitive personal information.
+              sharing sensitive personal information. You may enter
+              “Prefer not to say”.
             </p>
           </div>
 
           {/* Area of interest */}
           <div className="mt-6">
             <label htmlFor="interest" className={labelClass}>
-              How would you like to get involved?
+              How would you like to get involved? *
             </label>
 
             <select
