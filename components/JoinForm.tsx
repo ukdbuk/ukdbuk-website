@@ -443,7 +443,7 @@ export default function JoinForm() {
               name="uttarakhandOrigin"
               required
               maxLength={150}
-              placeholder="e.g. Almora, Dehradun, cultural interest"
+              placeholder="e.g. Almora, Dehradun, Pithoragarh"
               className={inputClass}
             />
 
