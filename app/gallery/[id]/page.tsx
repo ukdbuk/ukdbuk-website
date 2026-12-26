@@ -1,4 +1,3 @@
-
 import Header from "@/components/Header";
 import Image from "next/image";
 import { galleryAlbums } from "@/data/gallery";
@@ -49,47 +48,31 @@ export default async function GalleryAlbumPage({
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-6 py-20">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {album.images.map((image, index) => {
+            {album.images.map((image, index) => (
+              <div
+                key={image}
+                className="relative isolate aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100 shadow-sm"
+              >
+                {/* Decorative blurred background */}
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  aria-hidden="true"
+                  className="pointer-events-none select-none object-cover scale-110 blur-xl opacity-60"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
 
-              const showFullImage =
-                (album.id === "cm-pushkar-dhami-uk" &&
-                  index < 2) ||
-                (album.id === "independence-day-2026" &&
-                  [0, 10, 11].includes(index)) ||
-                image === "/gallery/cultural-event-2023/event-6.jpeg";
-
-              return (
-                <div
-                  key={image}
-                  className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100 shadow-sm"
-                >
-                  {/* Blurred background for full images */}
-                  {showFullImage && (
-                    <Image
-                      src={image}
-                      alt=""
-                      fill
-                      aria-hidden="true"
-                      className="object-cover scale-110 blur-xl opacity-60"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  )}
-
-                  {/* Main photograph */}
-                  <Image
-                    src={image}
-                    alt={`${album.title} photo ${index + 1}`}
-                    fill
-                    className={
-                      showFullImage
-                        ? "object-contain z-10"
-                        : "object-cover object-top transition duration-300 hover:scale-105"
-                    }
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-              );
-            })}
+                {/* Complete original photograph */}
+                <Image
+                  src={image}
+                  alt={`${album.title} photo ${index + 1}`}
+                  fill
+                  className="z-10 object-contain object-center"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

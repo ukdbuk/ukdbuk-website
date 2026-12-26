@@ -33,8 +33,7 @@ export const galleryAlbums = [
     "/gallery/Independence Day Celebration 2026/IndependenceDay-3.jpeg",
     "/gallery/Independence Day Celebration 2026/IndependenceDay-4.jpeg",
     "/gallery/Independence Day Celebration 2026/IndependenceDay-5.jpeg",
-    "/gallery/Independence Day Celebration 2026/IndependenceDay-6.jpeg",
-    "/gallery/Independence Day Celebration 2026/IndependenceDay-7.jpeg"
+    "/gallery/Independence Day Celebration 2026/IndependenceDay-6.jpeg"
   ]
 },
 {
