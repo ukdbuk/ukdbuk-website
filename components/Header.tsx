@@ -15,6 +15,7 @@ const navigation = [
   { name: "Discover Uttarakhand", href: "/uttarakhand" },
   { name: "Community", href: "/community" },
   { name: "Donate", href: "/donate" },
+  { name: "Contact Us", href: "/contact" },
 ];
 
 export default function Header() {
@@ -33,7 +34,7 @@ export default function Header() {
 
   return (
     <header className="bg-[#063f35] text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
 
         {/* Logo and brand */}
         <Link href="/" className="flex shrink-0 items-center gap-3">
@@ -60,7 +61,7 @@ export default function Header() {
         {/* Desktop navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-4 text-sm font-medium xl:flex"
+          className="hidden items-center gap-3 text-sm font-medium min-[1400px]:flex"
         >
           {navigation.map((item) => (
             <Link
@@ -97,7 +98,7 @@ export default function Header() {
         {/* Mobile and tablet navigation */}
         <details
           key={pathname}
-          className="group relative shrink-0 xl:hidden"
+          className="group relative shrink-0 min-[1400px]:hidden"
         >
           <summary
             aria-label="Toggle navigation menu"
@@ -138,7 +139,7 @@ export default function Header() {
 
           <nav
             aria-label="Mobile navigation"
-            className="absolute right-0 top-full z-50 mt-3 w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-emerald-700 bg-[#063f35] p-3 shadow-xl"
+            className="absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-7rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-emerald-700 bg-[#063f35] p-3 shadow-xl"
           >
             {navigation.map((item) => (
               <Link

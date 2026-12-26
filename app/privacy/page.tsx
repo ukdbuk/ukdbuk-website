@@ -51,14 +51,22 @@ export default function PrivacyPage() {
           </p>
 
           <p className="mt-2">
+            When you use our Contact Us form, we collect
+            your name, email address, nature of enquiry
+            and message. Providing your telephone number
+            is optional. We also record the submission
+            date and the status of your enquiry.
+          </p>
+
+          <p className="mt-2">
             Technical information, including IP addresses,
             may be processed for website security.
           </p>
 
           <p className="mt-2">
-            Please do not include sensitive personal
-            information in your registration details
-            or message.
+            Please do not include passwords, financial
+            details or sensitive personal information
+            in your registration details or enquiries.
           </p>
         </section>
 
@@ -69,7 +77,7 @@ export default function PrivacyPage() {
 
           <p>
             Membership registration is restricted to
-            individuals aged 18 or over. Applicants must
+            individuals aged 18 or over and living in UK. Applicants must
             confirm their eligibility when registering.
             We do not request dates of birth or identity
             documents as part of membership registration.
@@ -85,8 +93,8 @@ export default function PrivacyPage() {
             We use your information to process membership
             requests, maintain membership records, communicate
             about your membership, plan community activities,
-            identify volunteering opportunities and prevent
-            website abuse.
+            identify volunteering opportunities, respond to
+            enquiries and prevent website abuse.
           </p>
 
           <p className="mt-2">
@@ -106,14 +114,23 @@ export default function PrivacyPage() {
           </p>
 
           <p className="mt-2">
+            Information submitted through our Contact Us
+            form is used to respond to your enquiry,
+            manage related correspondence and take
+            appropriate follow-up action.
+            Submitting an enquiry does not automatically
+            register you as a member.
+          </p>
+
+          <p className="mt-2">
             We do not send marketing or promotional emails.
           </p>
 
           <p className="mt-2">
             Our proposed lawful basis is legitimate interests
-            in administering our community organisation
-            and protecting our website, subject to assessment
-            before launch.
+            in administering our community organisation,
+            responding to enquiries and protecting our
+            website, subject to assessment before launch.
           </p>
         </section>
 
@@ -123,11 +140,20 @@ export default function PrivacyPage() {
           </h2>
 
           <p>
-            Membership records are intended to be accessible
-            only to authorised committee members.
-            We use Google services for membership records
-            and email notifications, and Cloudflare for
-            website hosting and security, including Turnstile.
+            Membership records and contact enquiries are
+            intended to be accessible only to authorised
+            committee members.
+            We use Google services for membership records,
+            contact enquiry records and email notifications,
+            and Cloudflare for website hosting and security,
+            including Turnstile.
+          </p>
+
+          <p className="mt-2">
+            Contact enquiries are stored separately from
+            membership registrations in Google Sheets.
+            Email notifications containing enquiry details
+            are sent to our community email account.
           </p>
 
           <p className="mt-2">
@@ -144,8 +170,8 @@ export default function PrivacyPage() {
 
           <p>
             We aim to retain personal information only for as
-            long as necessary for membership administration
-            and applicable legal obligations.
+            long as necessary for membership administration,
+            enquiry management and applicable legal obligations.
           </p>
 
           <ul className="mt-3 list-disc space-y-2 pl-6">
@@ -165,6 +191,12 @@ export default function PrivacyPage() {
               </strong>
               {" "}for up to 6 months after the application
               is closed.
+            </li>
+
+            <li>
+              <strong>Contact enquiries:</strong> for up to
+              6 months after the enquiry is resolved or
+              closed, including associated email correspondence.
             </li>
 
             <li>
